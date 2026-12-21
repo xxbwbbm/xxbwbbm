@@ -11,7 +11,7 @@ import pathlib
 import random
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-RED, BG, EDGE, DARK = "#e0262e", "#0b0102", "#3f050a", "#0b0102"
+RED, BG, EDGE, DARK = "#e0262e", "#0d1117", "#3f050a", "#0d1117"   # BG = GitHub dark page colour
 FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif'
 T0 = 10 * 3600 + 31 * 60 + 18          # the clock starts at 10:31:18 and runs from there
 
@@ -171,7 +171,6 @@ def svg(W, H, body, extra_css=""):
 <rect width="{W}" height="{H}" fill="{BG}"/>
 {body}
 </g>
-<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="6" fill="none" stroke="{EDGE}"/>
 </svg>
 '''
 

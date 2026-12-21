@@ -4,15 +4,14 @@
   text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: #e0262e; }
   .tiny { font-size: 12px; font-weight: 600; letter-spacing: .5px; }
   .small { font-size: 15px; font-weight: 600; }
-  .em { font-size: 11px; font-weight: 800; fill: #0b0102; letter-spacing: .3px; }
+  .em { font-size: 11px; font-weight: 800; fill: #0d1117; letter-spacing: .3px; }
   .word { font-size: 64px; font-weight: 800; letter-spacing: 4px; }
   .mid { font-size: 22px; font-weight: 700; }
   
 </style>
 <clipPath id="frame"><rect x="0" y="0" width="700" height="151" rx="6"/></clipPath>
 <g clip-path="url(#frame)">
-<rect width="700" height="151" fill="#0b0102"/>
+<rect width="700" height="151" fill="#0d1117"/>
 <polygon points="86.2,40.8 68.1,72.0 32.0,72.0 13.9,40.8 32.0,9.5 68.1,9.5" fill="#e0262e"></polygon><polygon points="86.2,110.2 68.1,141.5 32.0,141.5 13.9,110.2 32.0,79.0 68.1,79.0" fill="#e0262e"></polygon><polygon points="146.4,75.5 128.3,106.8 92.2,106.8 74.1,75.5 92.2,44.2 128.3,44.2" fill="#e0262e"></polygon><polygon points="206.6,40.8 188.5,72.0 152.4,72.0 134.3,40.8 152.4,9.5 188.5,9.5" fill="none" stroke="#e0262e" stroke-opacity=".35" stroke-width="2"/><polygon points="206.6,110.2 188.5,141.5 152.4,141.5 134.3,110.2 152.4,79.0 188.5,79.0" fill="#e0262e"></polygon><polygon points="266.7,75.5 248.7,106.8 212.6,106.8 194.5,75.5 212.6,44.2 248.7,44.2" fill="#e0262e"><animate attributeName="opacity" values="1;.25;1" dur="3.8s" begin="-2.9s" repeatCount="indefinite"/></polygon><polygon points="326.9,40.8 308.9,72.0 272.7,72.0 254.7,40.8 272.7,9.5 308.9,9.5" fill="#e0262e"></polygon><polygon points="326.9,110.2 308.9,141.5 272.7,141.5 254.7,110.2 272.7,79.0 308.9,79.0" fill="#e0262e"></polygon><polygon points="387.1,75.5 369.1,106.8 332.9,106.8 314.9,75.5 332.9,44.2 369.1,44.2" fill="#e0262e"></polygon><polygon points="447.3,40.8 429.3,72.0 393.1,72.0 375.1,40.8 393.1,9.5 429.3,9.5" fill="none" stroke="#e0262e" stroke-opacity=".35" stroke-width="2"/><polygon points="447.3,110.2 429.3,141.5 393.1,141.5 375.1,110.2 393.1,79.0 429.3,79.0" fill="none" stroke="#e0262e" stroke-opacity=".35" stroke-width="2"/><polygon points="507.5,75.5 489.4,106.8 453.3,106.8 435.3,75.5 453.3,44.2 489.4,44.2" fill="#e0262e"><animate attributeName="opacity" values="1;.25;1" dur="3.7s" begin="-2.5s" repeatCount="indefinite"/></polygon><polygon points="567.7,40.8 549.6,72.0 513.5,72.0 495.4,40.8 513.5,9.5 549.6,9.5" fill="#e0262e"></polygon><polygon points="567.7,110.2 549.6,141.5 513.5,141.5 495.4,110.2 513.5,79.0 549.6,79.0" fill="#e0262e"></polygon><polygon points="627.9,75.5 609.8,106.8 573.7,106.8 555.6,75.5 573.7,44.2 609.8,44.2" fill="none" stroke="#e0262e" stroke-opacity=".35" stroke-width="2"/><polygon points="688.1,40.8 670.0,72.0 633.9,72.0 615.8,40.8 633.9,9.5 670.0,9.5" fill="#e0262e"></polygon><polygon points="688.1,110.2 670.0,141.5 633.9,141.5 615.8,110.2 633.9,79.0 670.0,79.0" fill="#e0262e"></polygon>
 </g>
-<rect x=".5" y=".5" width="699" height="150" rx="6" fill="none" stroke="#3f050a"/>
 </svg>
