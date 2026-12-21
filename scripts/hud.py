@@ -93,13 +93,15 @@ def stripes(x, y, w, h, gap=26):
     return f'<clipPath id="{cid}"><rect x="{x}" y="{y}" width="{w}" height="{h}"/></clipPath><g clip-path="url(#{cid})">{lines}</g>'
 
 
-def donut(cx, cy, r, frac, label, dur):
+def donut(cx, cy, r, frac, value, label, dur):
+    """Spinning ring gauge with its reading inside, so the honeycomb can pack all around it."""
     c = 2 * math.pi * r
-    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{RED}" stroke-opacity=".18" stroke-width="12"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{RED}" stroke-width="12" '
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{RED}" stroke-opacity=".18" stroke-width="8"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{RED}" stroke-width="8" '
             f'stroke-dasharray="{c * frac:.1f} {c:.1f}">'
             f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="{dur}s" repeatCount="indefinite"/></circle>'
-            f'<text x="{cx}" y="{cy + r + 28}" class="tiny" text-anchor="middle">{label}</text>')
+            f'<text x="{cx}" y="{cy + 3}" class="mid" style="font-size:18px" text-anchor="middle">{value}</text>'
+            f'<text x="{cx}" y="{cy + 13}" class="tiny" style="font-size:6.5px;letter-spacing:.3px" text-anchor="middle">{label}</text>')
 
 
 def eq_bars(x, y, n, rnd):
@@ -139,7 +141,8 @@ def honeycomb(W, H, r, keep_out, rule, rnd, x_lo=8, m=6, trim_odd=False):
     for col in range(k):
         for j in range(n - (1 if trim_odd and col % 2 else 0)):
             y = m + hh + (hh if col % 2 else 0) + 2 * hh * j
-            if any(a - r * .8 < x < b + r * .8 and c - r * .8 < y < d + r * .8 for a, c, b, d in keep_out):
+            if any(k(x, y, r) if callable(k) else
+                   (k[0] - r * .8 < x < k[2] + r * .8 and k[1] - r * .8 < y < k[3] + r * .8) for k in keep_out):
                 continue
             kind = rule(x, y)
             if kind == "fill":
@@ -220,14 +223,22 @@ def footer(s):
     W, H, r = 1300, 250, 46
     rnd = random.Random(12)
     clock = (470, 50, 910, 200)            # x1, y1, x2, y2 areas kept clear of hexes
-    gauge = (1010, 50, 1250, 200)
+    # gauges take the place of two honeycomb cells, so the cells pack right around them
+    cells = []
+    honeycomb(W, H, r, [clock], lambda x, y: cells.append((x, y)), random.Random(0), x_lo=62)
+    pick = lambda tx, ty: min(cells, key=lambda c: math.hypot(c[0] - tx, c[1] - ty))
+    g1, g2 = pick(1100, 90), pick(1215, 160)
     def rule(x, y):
+        if (x, y) in (g1, g2):
+            return None
         if x < 64:
             return None
         if 380 < x < 1000 and y < 230:
             return "emergency" if rnd.random() < .78 else "outline"
+        if x > 980:
+            return "fill" if rnd.random() < .72 else "outline"
         return "fill" if rnd.random() < .7 else ("outline" if rnd.random() < .3 else None)
-    body = [honeycomb(W, H, r, [clock, gauge], rule, rnd, x_lo=62), stripes(0, 0, 56, H)]
+    body = [honeycomb(W, H, r, [clock], rule, rnd, x_lo=62), stripes(0, 0, 56, H)]
     # clock
     cx0, cy0 = clock[0] + 18, clock[1] + 22
     body.append(f'<rect x="{clock[0]}" y="{clock[1]}" width="{clock[2] - clock[0]}" height="{clock[3] - clock[1]}" fill="{BG}" stroke="{RED}" stroke-width="2"/>')
@@ -240,8 +251,8 @@ def footer(s):
     body.append(f'<text x="{cx0}" y="{clock[3] - 14}" class="tiny">ACTIVE TIME REMAINING</text>')
     body.append(readout(clock[2] - 16, clock[3] - 14, ["SYNC RATIO 77%", "SYNC RATIO 79%", "SYNC RATIO 81%", "SYNC RATIO 78%"], 1.5, "tiny", "end"))
     # gauges
-    body.append(donut(gauge[0] + 60, gauge[1] + 55, 34, .62, f"STREAK {s['current']:02d}", 7))
-    body.append(donut(gauge[0] + 175, gauge[1] + 55, 34, .38, f"BEST {s['longest']:02d}", 11))
+    body.append(donut(round(g1[0], 1), round(g1[1], 1), 26, .62, f"{s['current']:02d}", "STREAK", 7))
+    body.append(donut(round(g2[0], 1), round(g2[1], 1), 26, .38, f"{s['longest']:02d}", "BEST", 11))
     return svg(W, H, "\n".join(body))
 
 
