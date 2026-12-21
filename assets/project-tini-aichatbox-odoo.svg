@@ -14,5 +14,5 @@
 <text x="34" y="50" class="title">Odoo AI Agent</text>
 <text x="34" y="86" class="desc">Telegram bot that answers a bakery owner&#x27;s questions from live</text><text x="34" y="111" class="desc">Odoo ERP data through LLM tool calling.</text>
 <text x="34" y="154" class="tech">Python, Odoo 20, LLM tool calling, Docker</text>
-<text x="34" y="180" class="meta">My part of a team project, 18 commits, 1 stars</text>
+<text x="34" y="180" class="meta">My part of a team project, 18 commits, 1 star</text>
 </svg>
