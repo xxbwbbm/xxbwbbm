@@ -169,35 +169,18 @@ def svg(W, H, body, extra_css=""):
 '''
 
 
-def lcd_css():
-    import base64
-    data = base64.b64encode((ROOT / "assets/fonts/Doto-Black-subset.woff").read_bytes()).decode()
-    return (f'@font-face {{ font-family: "DotoHUD"; font-weight: 900; src: url(data:font/woff;base64,{data}) format("woff"); }}'
-            f' .lcd {{ font-family: "DotoHUD", "Doto", monospace; font-weight: 900; font-size: 22px; fill: {RED}; letter-spacing: 1px; }}'
-            f' .lcd-big {{ font-family: "DotoHUD", "Doto", monospace; font-weight: 900; font-size: 30px; fill: {RED}; letter-spacing: 1px; }}')
-
-
-def lcd(x, y, texts, cls="lcd", step=0, begin=0):
-    """Dot-matrix display line (Doto, an LED dot-matrix typeface); can flip between several values."""
-    texts = [t.upper() for t in ([texts] if isinstance(texts, str) else texts)]
-    if len(texts) == 1:
-        return f'<text x="{x}" y="{y}" class="{cls}">{texts[0]}</text>'
-    return readout(x, y, texts, step, cls, begin=begin)
-
-
 def footer(s):
-    W, H, r = 1300, 420, 46
-    rnd = random.Random(4)
+    W, H, r = 1300, 250, 46
+    rnd = random.Random(12)
     clock = (470, 50, 910, 200)            # x1, y1, x2, y2 areas kept clear of hexes
-    info = (440, 232, 940, 392)
-    gauge = (1010, 250, 1250, 400)
+    gauge = (1010, 50, 1250, 200)
     def rule(x, y):
         if x < 64:
             return None
         if 380 < x < 1000 and y < 230:
             return "emergency" if rnd.random() < .78 else "outline"
-        return "fill" if rnd.random() < .55 else ("outline" if rnd.random() < .3 else None)
-    body = [honeycomb(W, H, r, [clock, info, gauge], rule, rnd), stripes(0, 0, 56, H)]
+        return "fill" if rnd.random() < .7 else ("outline" if rnd.random() < .3 else None)
+    body = [honeycomb(W, H, r, [clock, gauge], rule, rnd), stripes(0, 0, 56, H)]
     # clock
     cx0, cy0 = clock[0] + 18, clock[1] + 22
     body.append(f'<rect x="{clock[0]}" y="{clock[1]}" width="{clock[2] - clock[0]}" height="{clock[3] - clock[1]}" fill="{BG}" stroke="{RED}" stroke-width="2"/>')
@@ -209,18 +192,10 @@ def footer(s):
                     f'<animate attributeName="opacity" values="1;0;1" keyTimes="0;.5;1" calcMode="discrete" dur="1s" repeatCount="indefinite"/></g>')
     body.append(f'<text x="{cx0}" y="{clock[3] - 14}" class="tiny">ACTIVE TIME REMAINING</text>')
     body.append(readout(clock[2] - 16, clock[3] - 14, ["SYNC RATIO 77%", "SYNC RATIO 79%", "SYNC RATIO 81%", "SYNC RATIO 78%"], 1.5, "tiny", "end"))
-    # info block on a segment display
-    body.append(f'<rect x="{info[0]}" y="{info[1]}" width="{info[2] - info[0]}" height="{info[3] - info[1]}" fill="{BG}" stroke="{RED}" stroke-opacity=".45"/>')
-    x0, y0 = info[0] + 22, info[1] + 36
-    body.append(lcd(x0, y0 - 2, "WORKSTATION XXBWBBM"))
-    body.append(lcd(x0, y0 + 30, "PILOT ANH KHUA - UIT IS"))
-    body.append(lcd(x0, y0 + 60, [f"COMMITS {s['commits']}", f"CONTRIB {s['total']}", f"PR {s['prs']}"], step=2.5))
-    body.append(lcd(x0, y0 + 98, [f"LOAD {a}" for a in ["0.15 0.40 0.46", "0.22 0.38 0.45", "0.31 0.41 0.45", "0.18 0.36 0.44"]],
-                    cls="lcd-big", step=2))
     # gauges
     body.append(donut(gauge[0] + 60, gauge[1] + 55, 34, .62, f"STREAK {s['current']:02d}", 7))
     body.append(donut(gauge[0] + 175, gauge[1] + 55, 34, .38, f"BEST {s['longest']:02d}", 11))
-    return svg(W, H, "\n".join(body), extra_css=lcd_css())
+    return svg(W, H, "\n".join(body))
 
 
 def strip(s):
