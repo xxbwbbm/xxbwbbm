@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="100%" src="./assets/header-akira-mono.gif?v=700d9e36" alt="Header" />
+  <picture><source media="(prefers-color-scheme: light)" srcset="./assets/header-akira-mono-light.gif?v=a0b971ef" /><img width="100%" src="./assets/header-akira-mono.gif?v=700d9e36" alt="Header" /></picture>
 </p>
 
 <picture><source media="(prefers-color-scheme: light)" srcset="./assets/eva-unit-mono-light.png?v=34dcd2b2" /><img align="right" width="44%" src="./assets/eva-unit-mono.png?v=c3ba18ee" alt="EVA unit artwork" /></picture>
