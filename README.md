@@ -1,38 +1,76 @@
+<!-- ============ KHUNG HOA HỒNG (trên) ============ -->
 <p align="center">
-  <img width="100%" src="./assets/header-akira.gif?v=2" alt="Header" />
+  <img width="100%" src="./assets/rose-frame-top.webp" alt="rose vine border" />
 </p>
 
-<img align="right" width="44%" src="./assets/eva-unit.png?v=ec89ed08" alt="EVA unit artwork" />
+<!-- ============ TYPING ============ -->
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&pause=1200&color=EAF1FF&center=true&vCenter=true&width=820&lines=Always+learning+something+new;No+risk,+no+legacy;Information+Systems+%40UIT+%E2%80%93+VNU-HCM;Young,+wild+%26+free;Apollo+IE+Blue+Dragon+%2F+Black+Carbon+%E2%80%93+Blue+Alcantara+Interior+(EU)" alt="Typing SVG" />
+</p>
+
+<!-- ============ BADGES LIÊN HỆ (không logo) ============ -->
+<p align="center">
+  <a href="mailto:thuatsichanh@gmail.com"><img src="https://img.shields.io/badge/Gmail-0e113e?style=for-the-badge&labelColor=0e113e&color=0e113e" /></a>
+  <a href="https://github.com/xxbwbbm"><img src="https://img.shields.io/badge/GitHub-0e113e?style=for-the-badge&labelColor=0e113e&color=0e113e" /></a>
+  <img src="https://komarev.com/ghpvc/?username=xxbwbbm&style=for-the-badge&color=172e80&label=PROFILE+VIEWS" />
+</p>
 
 ### About me
+
+<img align="right" width="30%" src="./assets/ascii-sword.svg?v=d45dff12" alt="ASCII art" />
 
 - Information Systems student at **University of Information Technology (UIT) – VNU-HCM**
 - Heading toward **Data Analyst / Data Engineer / AI Engineer** roles
 - Keen to get involved in scientific research
 - Reach me: **thuatsichanh@gmail.com**
 
-<img width="50%" src="./assets/hud-tile.svg?v=57bd3ba5" alt="" />
+<img width="66%" src="./assets/soft-skills.svg?v=241cb53d" alt="Soft skills radar chart" />
 
 <br clear="all" />
 
-### Tools
+### Selected projects
 
-<p>
-  <img width="100%" src="./assets/tools.svg?v=b7c06764" alt="Languages: Python, SQL, Java, JavaScript, TypeScript. Data and BI: SQL Server, SSIS, SSAS, Power BI, PostgreSQL, MySQL, Oracle. AI: LLM tool calling, Gemini API, Ollama. Web: HTML, CSS, React, Node.js. Tools: Git, GitHub, Docker, Odoo, VS Code, Figma." />
-</p>
-
-### Projects
-
+<!-- Thẻ dự án: scripts/projects.py tạo từ scripts/projects.json (workflow profile-3d.yml cập nhật mỗi ngày) -->
 <!-- PROJECTS:START -->
-<p><a href="https://github.com/xxbwbbm/tini_aichatbox_odoo"><img width="50%" src="./assets/project-tini-aichatbox-odoo.svg?v=468a17dc09" alt="Odoo AI Agent: Telegram bot that answers a bakery owner&#x27;s questions from live Odoo ERP data through LLM tool calling." /></a><a href="https://github.com/TanVi3001/DW-OLAP"><img width="50%" src="./assets/project-dw-olap.svg?v=2b78183305" alt="US Traffic Accidents DW: Data warehouse and OLAP cube over 500k US traffic accident records, with Power BI dashboards on top." /></a><a href="https://github.com/xxbwbbm/electro-manager"><img width="50%" src="./assets/project-electro-manager.svg?v=16f52d6138" alt="Electronics Store Manager: Desktop app for an electronics store: stock, purchasing, invoices, staff and sales charts." /></a><a href="https://github.com/lancelotviendangkhoa710/KnowledgeHub_website"><img width="50%" src="./assets/project-knowledgehub-website.svg?v=e956e614d8" alt="KnowledgeHub: Knowledge-sharing platform for students with an AI learning companion." /></a></p>
+<p align="center">
+  <img width="97%" src="./assets/projects-placeholder.svg?v=debef571eb" alt="Projects coming soon" />
+</p>
 <!-- PROJECTS:END -->
 
-<p><img width="100%" src="./assets/hud-strip.svg?v=2366f7a3" alt="Activity monitor" /></p>
+### Tech stack
+
+<!-- Bản đồ chòm sao: mỗi nhóm là một chòm, mỗi công nghệ là một ngôi sao (sửa tên trong assets/tech-stack.svg) -->
+<p align="center">
+  <img width="97%" src="./assets/tech-stack.svg" alt="Tech stack — Languages: JavaScript, TypeScript, Python, Java. Web: HTML, CSS, React, Node.js. Data: MySQL, PostgreSQL. Tools: Git, GitHub, VS Code, Figma" />
+</p>
 
 ### GitHub stats
 
-<!-- STATS:START -->
-<p><img width="33.33%" src="./assets/stats-overview.svg?v=8589e1b467" alt="2 stars, 441 commits in the last 12 months, 87 pull requests" /><img width="33.33%" src="./assets/stats-langs.svg?v=f7c2024772" alt="Most used languages" /><img width="33.33%" src="./assets/stats-streak.svg?v=68ec989a25" alt="534 contributions, current streak 3 days, longest streak 11 days" /></p>
-<!-- STATS:END -->
+<!-- 3 thẻ trên cùng 1 dòng: width % tính theo tỉ lệ khung của từng thẻ để chiều cao gần bằng nhau -->
+<p align="center">
+  <img width="32%" src="https://github-readme-stats.vercel.app/api?username=xxbwbbm&show_icons=false&theme=tokyonight&hide_border=true&bg_color=04082c&title_color=eaf1ff&text_color=cbcddb" />
+  <img width="30%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=xxbwbbm&layout=compact&theme=tokyonight&hide_border=true&bg_color=04082c&title_color=eaf1ff&text_color=cbcddb" />
+  <!-- fire=00000000: ẩn biểu tượng ngọn lửa -->
+  <img width="35%" src="https://streak-stats.demolab.com?user=xxbwbbm&theme=tokyonight&hide_border=true&background=04082c&ring=eaf1ff&fire=00000000&currStreakLabel=eaf1ff&sideNums=cbcddb&currStreakNum=eaf1ff&sideLabels=aab6f0&dates=6a72a8&stroke=172e80" />
+</p>
 
-<p><img width="100%" src="./assets/hud-footer.svg?v=f1d0a394" alt="Hexagon HUD with a running clock" /></p>
+### Contribution calendar (3D)
+
+<!-- Tạo bởi workflow .github/workflows/profile-3d.yml; scripts/make_3d_anim.py dựng thành WebP động (16:9, sóng, font Poppins) -->
+<p align="center">
+  <img width="97%" src="./profile-3d-contrib/profile-night.webp" alt="3D contribution" />
+</p>
+
+### On repeat
+
+<!-- ============ NOW PLAYING: tự đổi bài mỗi giờ từ playlist YouTube "4github" (workflow now-playing.yml cập nhật khối dưới) ============ -->
+<!-- NOW-PLAYING:START -->
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=21hQsnpdNpA&list=PLeWdGep5MypQ"><img width="97%" src="./assets/now-playing.svg?v=67bc3cce23" alt="Now playing" /></a>
+</p>
+<!-- NOW-PLAYING:END -->
+
+<!-- ============ KHUNG HOA HỒNG (dưới) ============ -->
+<p align="center">
+  <img width="100%" src="./assets/rose-frame-bottom.webp" alt="rose vine border" />
+</p>
