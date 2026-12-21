@@ -4,31 +4,66 @@
     "title": "Odoo AI Agent",
     "kind": "My part of a team project",
     "description": "Telegram bot that answers a bakery owner's questions from live Odoo ERP data through LLM tool calling.",
-    "stack": ["Python", "Odoo 20", "LLM tool calling", "Docker"],
-    "url": "https://github.com/xxbwbbm/tini_aichatbox_odoo"
+    "stack": [
+      "Python",
+      "Odoo 20",
+      "LLM tool calling",
+      "Docker"
+    ],
+    "url": "https://github.com/xxbwbbm/tini_aichatbox_odoo",
+    "fallback": {
+      "commits": 18,
+      "stars": 1
+    }
   },
   {
     "repo": "TanVi3001/DW-OLAP",
     "title": "US Traffic Accidents DW",
     "kind": "Team project",
     "description": "Data warehouse and OLAP cube over 500k US traffic accident records, with Power BI dashboards on top.",
-    "stack": ["SQL Server", "SSIS", "SSAS", "Power BI"],
-    "url": "https://github.com/TanVi3001/DW-OLAP"
+    "stack": [
+      "SQL Server",
+      "SSIS",
+      "SSAS",
+      "Power BI"
+    ],
+    "url": "https://github.com/TanVi3001/DW-OLAP",
+    "fallback": {
+      "commits": 34,
+      "stars": 0
+    }
   },
   {
     "repo": "xxbwbbm/electro-manager",
     "title": "Electronics Store Manager",
     "kind": "Team project",
     "description": "Desktop app for an electronics store: stock, purchasing, invoices, staff and sales charts.",
-    "stack": ["Java Swing", "Oracle DB", "JFreeChart"],
-    "url": "https://github.com/xxbwbbm/electro-manager"
+    "stack": [
+      "Java Swing",
+      "Oracle DB",
+      "JFreeChart"
+    ],
+    "url": "https://github.com/xxbwbbm/electro-manager",
+    "fallback": {
+      "commits": 99,
+      "stars": 1
+    }
   },
   {
     "repo": "lancelotviendangkhoa710/KnowledgeHub_website",
     "title": "KnowledgeHub",
     "kind": "Team project",
     "description": "Knowledge-sharing platform for students with an AI learning companion.",
-    "stack": ["Next.js", "Laravel", "PostgreSQL", "Docker"],
-    "url": "https://github.com/lancelotviendangkhoa710/KnowledgeHub_website"
+    "stack": [
+      "Next.js",
+      "Laravel",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "url": "https://github.com/lancelotviendangkhoa710/KnowledgeHub_website",
+    "fallback": {
+      "commits": 720,
+      "stars": 2
+    }
   }
 ]
