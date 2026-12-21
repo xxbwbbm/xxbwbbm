@@ -10,7 +10,7 @@
 <rect x="10.5" y=".5" width="639" height="229" rx="6" fill="#111111" stroke="#2e2e2e"/>
 <rect x="10" y="22" width="4" height="186" fill="#ededed"/>
 <text x="50" y="54" class="title">KnowledgeHub</text>
-<text x="50" y="94" class="desc">Knowledge-sharing platform for students with an AI</text><text x="50" y="122" class="desc">learning companion.</text>
+<text x="50" y="94" class="desc">My part: learning roadmaps, placement tests and the career</text><text x="50" y="122" class="desc">quiz; 236 of 720 commits, the most on the team.</text>
 <text x="50" y="176" class="tech">Next.js, Laravel, PostgreSQL, Docker</text>
 <text x="50" y="206" class="meta">Team project, 720 commits, 2 stars</text>
 </svg>

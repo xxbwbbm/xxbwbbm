@@ -20,7 +20,7 @@
     "repo": "TanVi3001/DW-OLAP",
     "title": "US Traffic Accidents DW",
     "kind": "Team project",
-    "description": "Data warehouse and OLAP cube over 500k US traffic accident records, with Power BI dashboards on top.",
+    "description": "My part: SSAS cube logic, MDX and pivots for 8 of the 15 business questions over 500k accident records.",
     "stack": [
       "SQL Server",
       "SSIS",
@@ -53,7 +53,7 @@
     "repo": "lancelotviendangkhoa710/KnowledgeHub_website",
     "title": "KnowledgeHub",
     "kind": "Team project",
-    "description": "Knowledge-sharing platform for students with an AI learning companion.",
+    "description": "My part: learning roadmaps, placement tests and the career quiz; 236 of 720 commits, the most on the team.",
     "stack": [
       "Next.js",
       "Laravel",
