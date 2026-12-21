@@ -33,4 +33,4 @@
 <p><img width="33.33%" src="./assets/stats-overview.svg?v=8589e1b467" alt="2 stars, 441 commits in the last 12 months, 87 pull requests" /><img width="33.33%" src="./assets/stats-langs.svg?v=f7c2024772" alt="Most used languages" /><img width="33.33%" src="./assets/stats-streak.svg?v=68ec989a25" alt="534 contributions, current streak 3 days, longest streak 11 days" /></p>
 <!-- STATS:END -->
 
-<p><img width="100%" src="./assets/hud-footer.svg?v=821a7d8c" alt="Hexagon HUD with a running clock" /></p>
+<p><img width="100%" src="./assets/hud-footer.svg?v=1b282a4b" alt="Hexagon HUD with a running clock" /></p>

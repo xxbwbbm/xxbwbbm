@@ -169,25 +169,20 @@ def svg(W, H, body, extra_css=""):
 '''
 
 
-def dseg_css():
+def lcd_css():
     import base64
-    data = base64.b64encode((ROOT / "assets/fonts/DSEG14Classic-Bold-subset.woff").read_bytes()).decode()
-    return (f'@font-face {{ font-family: "DSEG14"; src: url(data:font/woff;base64,{data}) format("woff"); }}'
-            f' .lcd {{ font-family: "DSEG14", "DSEG14 Classic", monospace; font-size: 17px; fill: {RED}; }}'
-            f' .lcd-big {{ font-family: "DSEG14", "DSEG14 Classic", monospace; font-size: 24px; fill: {RED}; }}'
-            f' .ghost {{ fill-opacity: .1; }}')
+    data = base64.b64encode((ROOT / "assets/fonts/Doto-Black-subset.woff").read_bytes()).decode()
+    return (f'@font-face {{ font-family: "DotoHUD"; font-weight: 900; src: url(data:font/woff;base64,{data}) format("woff"); }}'
+            f' .lcd {{ font-family: "DotoHUD", "Doto", monospace; font-weight: 900; font-size: 22px; fill: {RED}; letter-spacing: 1px; }}'
+            f' .lcd-big {{ font-family: "DotoHUD", "Doto", monospace; font-weight: 900; font-size: 30px; fill: {RED}; letter-spacing: 1px; }}')
 
 
 def lcd(x, y, texts, cls="lcd", step=0, begin=0):
-    """Segment-display line: a dim all-segments ghost (~) behind text that may flip between values.
-    Spaces stay spaces in both, so the ghost lines up with the lit characters."""
-    texts = [t.upper().replace(" ", "   ") for t in ([texts] if isinstance(texts, str) else texts)]
-    longest = max(texts, key=len)
-    ghost = "".join(c if c in " ." else "~" for c in longest).replace(".", "")   # DSEG dots take no width
-    out = f'<text x="{x}" y="{y}" class="{cls} ghost" xml:space="preserve">{ghost}</text>'
+    """Dot-matrix display line (Doto, an LED dot-matrix typeface); can flip between several values."""
+    texts = [t.upper() for t in ([texts] if isinstance(texts, str) else texts)]
     if len(texts) == 1:
-        return out + f'<text x="{x}" y="{y}" class="{cls}" xml:space="preserve">{texts[0]}</text>'
-    return out + readout(x, y, texts, step, cls, begin=begin).replace("<text ", '<text xml:space="preserve" ')
+        return f'<text x="{x}" y="{y}" class="{cls}">{texts[0]}</text>'
+    return readout(x, y, texts, step, cls, begin=begin)
 
 
 def footer(s):
@@ -217,7 +212,7 @@ def footer(s):
     # info block on a segment display
     body.append(f'<rect x="{info[0]}" y="{info[1]}" width="{info[2] - info[0]}" height="{info[3] - info[1]}" fill="{BG}" stroke="{RED}" stroke-opacity=".45"/>')
     x0, y0 = info[0] + 22, info[1] + 36
-    body.append(lcd(x0, y0, "WORKSTATION XXBWBBM"))
+    body.append(lcd(x0, y0 - 2, "WORKSTATION XXBWBBM"))
     body.append(lcd(x0, y0 + 30, "PILOT ANH KHUA - UIT IS"))
     body.append(lcd(x0, y0 + 60, [f"COMMITS {s['commits']}", f"CONTRIB {s['total']}", f"PR {s['prs']}"], step=2.5))
     body.append(lcd(x0, y0 + 98, [f"LOAD {a}" for a in ["0.15 0.40 0.46", "0.22 0.38 0.45", "0.31 0.41 0.45", "0.18 0.36 0.44"]],
@@ -225,7 +220,7 @@ def footer(s):
     # gauges
     body.append(donut(gauge[0] + 60, gauge[1] + 55, 34, .62, f"STREAK {s['current']:02d}", 7))
     body.append(donut(gauge[0] + 175, gauge[1] + 55, 34, .38, f"BEST {s['longest']:02d}", 11))
-    return svg(W, H, "\n".join(body), extra_css=dseg_css())
+    return svg(W, H, "\n".join(body), extra_css=lcd_css())
 
 
 def strip(s):
