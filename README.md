@@ -11,7 +11,7 @@
 - Keen to get involved in scientific research
 - Reach me: **thuatsichanh@gmail.com**
 
-<img width="54%" src="./assets/hud-tile.svg?v=7d69fa81" alt="" />
+<img width="50%" src="./assets/hud-tile.svg?v=5ba7ab6a" alt="" />
 
 <br clear="all" />
 

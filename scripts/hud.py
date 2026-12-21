@@ -124,19 +124,20 @@ def emergency(cx, cy, r):
 
 # ---------------------------------------------------------------- panels
 
-def honeycomb(W, H, r, keep_out, rule, rnd, x_lo=8, m=6):
+def honeycomb(W, H, r, keep_out, rule, rnd, x_lo=8, m=6, trim_odd=False):
     """Flat-top grid of whole hexagons only (nothing is cut by the frame).
     r is adjusted so a whole number of staggered rows fills the height exactly, and the columns are
     centred in [x_lo, W - m]. `rule(cx, cy)` picks 'fill', 'emergency', 'outline' or None per cell."""
     out, gap, s3 = [], 4, math.sqrt(3)
     avail = H - 2 * m
-    n = min(range(1, 12), key=lambda k: abs(avail / ((k + .5) * s3) - r))   # rows closest to the wanted size
-    r = avail / ((n + .5) * s3)
+    span = (lambda k: k * s3) if trim_odd else (lambda k: (k + .5) * s3)    # trim_odd: odd columns one cell shorter
+    n = min(range(1, 12), key=lambda k: abs(avail / span(k) - r))          # rows closest to the wanted size
+    r = avail / span(n)
     hh = s3 / 2 * r
     k = int((W - m - x_lo - 2 * r) // (1.5 * r)) + 1
     x = x_lo + (W - m - x_lo - (2 * r + 1.5 * r * (k - 1))) / 2 + r
     for col in range(k):
-        for j in range(n):
+        for j in range(n - (1 if trim_odd and col % 2 else 0)):
             y = m + hh + (hh if col % 2 else 0) + 2 * hh * j
             if any(a - r * .8 < x < b + r * .8 and c - r * .8 < y < d + r * .8 for a, c, b, d in keep_out):
                 continue
@@ -223,11 +224,11 @@ def strip(s):
 
 def tile(s):
     """Small honeycomb that fills the space under About me, beside the EVA artwork."""
-    W, H, r = 700, 260, 40
+    W, H, r = 700, 151, 40                 # three staggered rows
     rnd = random.Random(21)
     def rule(x, y):
-        return "fill" if rnd.random() < .62 else ("outline" if rnd.random() < .5 else None)
-    return svg(W, H, honeycomb(W, H, r, [], rule, rnd))
+        return "fill" if rnd.random() < .7 else "outline"
+    return svg(W, H, honeycomb(W, H, r, [], rule, rnd, trim_odd=True))
 
 
 def main():
