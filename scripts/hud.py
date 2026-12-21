@@ -247,12 +247,47 @@ def footer(s):
     # clock
     cx0, cy0 = clock[0] + 14, clock[1] + 22
     body.append(f'<rect x="{clock[0]}" y="{clock[1]}" width="{clock[2] - clock[0]}" height="{clock[3] - clock[1]}" fill="{BG}" stroke="{RED}" stroke-width="2"/>')
-    body.append(digit_static(cx0, cy0, "1", w=42) + digit_static(cx0 + 54, cy0, "0", w=42))
-    for n, step, dx in [(6, 600, 138), (10, 60, 192), (6, 10, 276), (10, 1, 330)]:
-        body.append(digit_running(cx0 + dx, cy0, n, step, T0 % (n * step), w=42))
-    for dx in (113, 251):
-        body.append(f'<g><rect x="{cx0 + dx}" y="{cy0 + 22}" width="9" height="9" fill="{RED}"/><rect x="{cx0 + dx}" y="{cy0 + 56}" width="9" height="9" fill="{RED}"/>'
-                    f'<animate attributeName="opacity" values="1;0;1" keyTimes="0;.5;1" calcMode="discrete" dur="1s" repeatCount="indefinite"/></g>')
+    # The clock idles at 10:31: seconds count 18 -> 27, then the display glitches for a moment
+    # (seconds and the rest of the clock flicker) and it starts again from 18.
+    COUNT = list(range(18, 28))
+    GLITCH = ["27", None, "88", None, "27", "21", None, "27", None, "84", "27", None, "27", None, "27"]
+    STEP, FLASH = 1.0, 0.1
+    total = len(COUNT) * STEP + len(GLITCH) * FLASH
+    frames, t = [], 0.0
+    for n in COUNT:
+        frames.append((t, STEP, f"{n:02d}")); t += STEP
+    for g in GLITCH:
+        frames.append((t, FLASH, g)); t += FLASH
+
+    def window(start, dur):
+        """Discrete opacity animation: visible from start to start + dur in every loop of `total` seconds."""
+        a, b = start / total, (start + dur) / total
+        if a == 0:
+            vals, keys = "1;0", f"0;{b:.4f}"
+        elif b >= 1 - 1e-6:
+            vals, keys = "0;1", f"0;{a:.4f}"
+        else:
+            vals, keys = "0;1;0", f"0;{a:.4f};{b:.4f}"
+        return (f'<animate attributeName="opacity" values="{vals}" keyTimes="{keys}" calcMode="discrete" '
+                f'dur="{total:.1f}s" repeatCount="indefinite"/>')
+
+    ghost = "".join(f'<polygon points="{v}" fill="{RED}"/>' for dx in (0, 54, 138, 192, 276, 330)
+                    for v in seg_paths(cx0 + dx, cy0, w=42).values())
+    body.append(f'<g opacity=".07">{ghost}</g>')
+    # hours, minutes and colons: steady while counting, flicker during the glitch
+    flick = [1] * len(COUNT) + [1 if g else 0.15 for g in GLITCH]
+    keys = ";".join(f"{fs / total:.4f}" for fs, _, _ in frames)
+    steady = (digit_static(cx0, cy0, "1", w=42) + digit_static(cx0 + 54, cy0, "0", w=42)
+              + digit_static(cx0 + 138, cy0, "3", w=42) + digit_static(cx0 + 192, cy0, "1", w=42)
+              + "".join(f'<rect x="{cx0 + dx}" y="{cy0 + yy}" width="9" height="9" fill="{RED}"/>' for dx in (113, 251) for yy in (22, 56)))
+    body.append(f'<g>{steady}<animate attributeName="opacity" values="{";".join(str(f) for f in flick)}" keyTimes="{keys}" '
+                f'calcMode="discrete" dur="{total:.1f}s" repeatCount="indefinite"/></g>')
+    # seconds: one group per frame
+    for i, (start, dur, txt) in enumerate(frames):
+        if not txt:
+            continue
+        digits = digit_static(cx0 + 276, cy0, txt[0], w=42) + digit_static(cx0 + 330, cy0, txt[1], w=42)
+        body.append(f'<g opacity="{1 if i == 0 else 0}">{digits}{window(start, dur)}</g>')
     body.append(f'<text x="{cx0}" y="{clock[3] - 14}" class="tiny">STATS UPDATED {s['updated']}</text>')
     body.append(readout(clock[2] - 16, clock[3] - 14, [f"COMMITS (12 MO) {s['commits']}", f"PULL REQUESTS {s['prs']}",
                                                        f"TOP LANGUAGE {s['top_lang'].upper()} {s['top_pct']}%"], 2.5, "tiny", "end"))
