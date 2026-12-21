@@ -146,59 +146,70 @@ def fmt(d, year=False):
 
 # ---------------------------------------------------------------- cards
 
+# three cards on one row: each image is a third of the 1300px grid, cards 420 wide with 20px gaps
+TW, TCW, TCH = 1300 / 3, 420, 230
+OFFS = [0, 440 - 1300 / 3, 880 - 2 * 1300 / 3]
+
+
+def third(i):
+    return svg_open(round(TW, 3), TCH), frame(OFFS[i], TCW, TCH), OFFS[i] + 36
+
+
 def overview(s):
-    x0 = 40
-    rows = [("Total stars earned", s["stars"]), ("Commits, last 12 months", s["commits"]),
-            ("Pull requests", s["prs"]), ("Issues", s["issues"]), ("Repositories contributed to", s["contributed"])]
-    out = [svg_open(HALF_W, HALF_H), frame(0, CW, CH), f'<text x="{x0}" y="54" class="title">Activity</text>']
+    head, fr, x0 = third(0)
+    rows = [("Stars earned", s["stars"]), ("Commits, 12 months", s["commits"]),
+            ("Pull requests", s["prs"]), ("Issues", s["issues"]), ("Contributed to", s["contributed"])]
+    out = [head, fr, f'<text x="{x0}" y="52" class="title">Activity</text>']
     for i, (k, v) in enumerate(rows):
-        y = 96 + i * 28
+        y = 94 + i * 28
         out.append(f'<text x="{x0}" y="{y}" class="k">{k}</text>'
-                   f'<text x="{CW - 40}" y="{y}" class="v" text-anchor="end">{v}</text>')
+                   f'<text x="{OFFS[0] + TCW - 36}" y="{y}" class="v" text-anchor="end">{v}</text>')
     out.append("</svg>\n")
     return "".join(out)
 
 
 def languages(s):
-    ox = HALF_W - CW
-    x0, bar_w = ox + 40, CW - 80
+    head, fr, x0 = third(1)
+    bar_w = TCW - 72
     total = sum(s["langs"].values()) or 1
     top = sorted(s["langs"].items(), key=lambda kv: -kv[1])[:6]
-    out = [svg_open(HALF_W, HALF_H), frame(ox, CW, CH), f'<text x="{x0}" y="54" class="title">Most used languages</text>']
-    out.append(f'<clipPath id="bar"><rect x="{x0}" y="76" width="{bar_w}" height="10" rx="5"/></clipPath><g clip-path="url(#bar)">')
+    out = [head, fr, f'<text x="{x0}" y="52" class="title">Languages</text>']
+    out.append(f'<clipPath id="bar"><rect x="{x0}" y="72" width="{bar_w}" height="10" rx="5"/></clipPath><g clip-path="url(#bar)">')
     x = x0
     for i, (name, size) in enumerate(top):
         w = bar_w * size / total
-        out.append(f'<rect x="{x:.1f}" y="76" width="{w + .5:.1f}" height="10" fill="{LANG_SHADES[i]}"/>')
+        out.append(f'<rect x="{x:.1f}" y="72" width="{w + .5:.1f}" height="10" fill="{LANG_SHADES[i]}"/>')
         x += w
-    out.append(f'<rect x="{x:.1f}" y="76" width="{x0 + bar_w - x:.1f}" height="10" fill="{RULE}"/></g>')
+    out.append(f'<rect x="{x:.1f}" y="72" width="{max(0, x0 + bar_w - x):.1f}" height="10" fill="{RULE}"/></g>')
+    colw = bar_w / 2
     for i, (name, size) in enumerate(top):
         col, row = i % 2, i // 2
-        cx, cy = x0 + col * (bar_w / 2), 128 + row * 34
+        cx, cy = x0 + col * (colw + 8), 122 + row * 34
         pct = 100 * size / total
-        out.append(f'<rect x="{cx}" y="{cy - 11}" width="11" height="11" rx="2" fill="{LANG_SHADES[i]}"/>'
-                   f'<text x="{cx + 22}" y="{cy}" class="k">{html.escape(name)}</text>'
-                   f'<text x="{cx + bar_w / 2 - 30}" y="{cy}" class="v" text-anchor="end">{pct:.1f}%</text>')
+        out.append(f'<rect x="{cx:.1f}" y="{cy - 11}" width="10" height="10" rx="2" fill="{LANG_SHADES[i]}"/>'
+                   f'<text x="{cx + 18:.1f}" y="{cy}" class="k" style="font-size:17px">{html.escape(name)}</text>'
+                   f'<text x="{cx + colw - 8:.1f}" y="{cy}" class="v" style="font-size:18px" text-anchor="end">{pct:.1f}%</text>')
     out.append("</svg>\n")
     return "".join(out)
 
 
 def streak_card(s):
     total, first, cur, cur_rng, longest, best = streaks(s["days"], s["today"])
-    cols = [
+    rows = [
         (f"{total}", "Total contributions", f"{fmt(first, True)} – present", TEXT),
         (f"{cur}", "Current streak", f"{fmt(cur_rng[0])} – {fmt(cur_rng[1])}" if cur else "No streak right now", ACCENT),
         (f"{longest}", "Longest streak", f"{fmt(best[0])} – {fmt(best[1])}" if longest else "Not started yet", TEXT),
     ]
-    out = [svg_open(FULL_W, FULL_H, ".big { font-size: 58px; font-weight: 600; }"), frame(0, FULL_W, FULL_H)]
-    colw = FULL_W / 3
-    for i, (num, label, rng, color) in enumerate(cols):
-        cx = colw * i + colw / 2
+    head = svg_open(round(TW, 3), TCH, ".big { font-size: 40px; font-weight: 600; }")
+    x0 = OFFS[2] + 36
+    out = [head, frame(OFFS[2], TCW, TCH)]
+    for i, (num, label, rng, color) in enumerate(rows):
+        y = 64 + i * 64
         if i:
-            out.append(f'<line x1="{colw * i}" y1="44" x2="{colw * i}" y2="{FULL_H - 44}" stroke="{EDGE}"/>')
-        out.append(f'<text x="{cx}" y="104" class="big" text-anchor="middle" fill="{color}">{num}</text>'
-                   f'<text x="{cx}" y="146" class="v" text-anchor="middle">{label}</text>'
-                   f'<text x="{cx}" y="178" class="small" text-anchor="middle">{rng}</text>')
+            out.append(f'<line x1="{x0}" y1="{y - 42}" x2="{OFFS[2] + TCW - 36}" y2="{y - 42}" stroke="{RULE}"/>')
+        out.append(f'<text x="{x0 + 92}" y="{y}" class="big" text-anchor="end" fill="{color}">{num}</text>'
+                   f'<text x="{x0 + 112}" y="{y - 14}" class="v" style="font-size:19px">{label}</text>'
+                   f'<text x="{x0 + 112}" y="{y + 8}" class="small">{rng}</text>')
     out.append("</svg>\n")
     return "".join(out)
 
@@ -214,10 +225,10 @@ def main(argv):
     (ROOT / "assets" / "stats.json").write_text(json.dumps(
         {"commits": s["commits"], "prs": s["prs"], "total": total, "current": cur, "longest": longest}), encoding="utf-8")
     block = ("<p>"
-             f'<img width="50%" src="./assets/stats-overview.svg?v={ver["stats-overview.svg"]}" '
+             f'<img width="33.33%" src="./assets/stats-overview.svg?v={ver["stats-overview.svg"]}" '
              f'alt="{s["stars"]} stars, {s["commits"]} commits in the last 12 months, {s["prs"]} pull requests" />'
-             f'<img width="50%" src="./assets/stats-langs.svg?v={ver["stats-langs.svg"]}" alt="Most used languages" />'
-             f'<img width="100%" src="./assets/stats-streak.svg?v={ver["stats-streak.svg"]}" '
+             f'<img width="33.33%" src="./assets/stats-langs.svg?v={ver["stats-langs.svg"]}" alt="Most used languages" />'
+             f'<img width="33.33%" src="./assets/stats-streak.svg?v={ver["stats-streak.svg"]}" '
              f'alt="{total} contributions, current streak {cur} days, longest streak {longest} days" />'
              "</p>")
     readme = ROOT / "README.md"

@@ -7,6 +7,7 @@
   .em { font-size: 11px; font-weight: 800; fill: #0b0102; letter-spacing: .3px; }
   .word { font-size: 64px; font-weight: 800; letter-spacing: 4px; }
   .mid { font-size: 22px; font-weight: 700; }
+  
 </style>
 <clipPath id="frame"><rect x="0" y="0" width="1300" height="120" rx="6"/></clipPath>
 <g clip-path="url(#frame)">
