@@ -14,5 +14,5 @@
 <text x="34" y="50" class="title">US Traffic Accidents DW</text>
 <text x="34" y="86" class="desc">Data warehouse and OLAP cube over 500k US traffic accident</text><text x="34" y="111" class="desc">records, with Power BI dashboards on top.</text>
 <text x="34" y="154" class="tech">SQL Server, SSIS, SSAS, Power BI</text>
-<text x="34" y="180" class="meta">Team project</text>
+<text x="34" y="180" class="meta">Team project, 34 commits</text>
 </svg>
