@@ -115,35 +115,41 @@ def eq_bars(x, y, n, rnd):
 
 
 def emergency(cx, cy, r):
+    k = r / 42                       # artwork was drawn for r = 42; scale with the cell
     return (f'<polygon points="{hexagon(cx, cy, r)}" fill="{RED}"/>'
-            f'<polygon points="{cx - 7},{cy - 16} {cx + 7},{cy - 16} {cx},{cy - 27}" fill="{DARK}"/>'
-            f'<text x="{cx}" y="{cy + 5}" class="em" text-anchor="middle">EMERGENCY</text>'
-            f'<polygon points="{cx - 7},{cy + 16} {cx + 7},{cy + 16} {cx},{cy + 27}" fill="{DARK}"/>')
+            f'<polygon points="{cx - 7 * k:.1f},{cy - 16 * k:.1f} {cx + 7 * k:.1f},{cy - 16 * k:.1f} {cx:.1f},{cy - 27 * k:.1f}" fill="{DARK}"/>'
+            f'<text x="{cx:.1f}" y="{cy + 4 * k:.1f}" class="em" text-anchor="middle" style="font-size:{10.5 * k:.1f}px">EMERGENCY</text>'
+            f'<polygon points="{cx - 7 * k:.1f},{cy + 16 * k:.1f} {cx + 7 * k:.1f},{cy + 16 * k:.1f} {cx:.1f},{cy + 27 * k:.1f}" fill="{DARK}"/>')
 
 
 # ---------------------------------------------------------------- panels
 
-def honeycomb(W, H, r, keep_out, rule, rnd):
-    """Flat-top grid; `rule(cx, cy)` picks 'fill', 'emergency', 'outline' or None for each cell."""
-    out, gap = [], 4
-    col = 0
-    x = -r / 2
-    while x < W + r:
-        y = (r * math.sqrt(3) / 2) * (1 if col % 2 else 0) - r
-        while y < H + r:
-            if not any(a - r * .8 < x < b + r * .8 and c - r * .8 < y < d + r * .8 for a, c, b, d in keep_out):
-                kind = rule(x, y)
-                if kind == "fill":
-                    blink = (f'<animate attributeName="opacity" values="1;.25;1" dur="{rnd.uniform(2.5, 6):.1f}s" '
-                             f'begin="-{rnd.uniform(0, 5):.1f}s" repeatCount="indefinite"/>') if rnd.random() < .12 else ""
-                    out.append(f'<polygon points="{hexagon(x, y, r - gap)}" fill="{RED}">{blink}</polygon>')
-                elif kind == "emergency":
-                    out.append(emergency(x, y, r - gap))
-                elif kind == "outline":
-                    out.append(f'<polygon points="{hexagon(x, y, r - gap)}" fill="none" stroke="{RED}" stroke-opacity=".35" stroke-width="2"/>')
-            y += r * math.sqrt(3)
-        x += r * 1.5
-        col += 1
+def honeycomb(W, H, r, keep_out, rule, rnd, x_lo=8, m=6):
+    """Flat-top grid of whole hexagons only (nothing is cut by the frame).
+    r is adjusted so a whole number of staggered rows fills the height exactly, and the columns are
+    centred in [x_lo, W - m]. `rule(cx, cy)` picks 'fill', 'emergency', 'outline' or None per cell."""
+    out, gap, s3 = [], 4, math.sqrt(3)
+    avail = H - 2 * m
+    n = min(range(1, 12), key=lambda k: abs(avail / ((k + .5) * s3) - r))   # rows closest to the wanted size
+    r = avail / ((n + .5) * s3)
+    hh = s3 / 2 * r
+    k = int((W - m - x_lo - 2 * r) // (1.5 * r)) + 1
+    x = x_lo + (W - m - x_lo - (2 * r + 1.5 * r * (k - 1))) / 2 + r
+    for col in range(k):
+        for j in range(n):
+            y = m + hh + (hh if col % 2 else 0) + 2 * hh * j
+            if any(a - r * .8 < x < b + r * .8 and c - r * .8 < y < d + r * .8 for a, c, b, d in keep_out):
+                continue
+            kind = rule(x, y)
+            if kind == "fill":
+                blink = (f'<animate attributeName="opacity" values="1;.25;1" dur="{rnd.uniform(2.5, 6):.1f}s" '
+                         f'begin="-{rnd.uniform(0, 5):.1f}s" repeatCount="indefinite"/>') if rnd.random() < .12 else ""
+                out.append(f'<polygon points="{hexagon(x, y, r - gap)}" fill="{RED}">{blink}</polygon>')
+            elif kind == "emergency":
+                out.append(emergency(x, y, r - gap))
+            elif kind == "outline":
+                out.append(f'<polygon points="{hexagon(x, y, r - gap)}" fill="none" stroke="{RED}" stroke-opacity=".35" stroke-width="2"/>')
+        x += 1.5 * r
     return "".join(out)
 
 
@@ -180,7 +186,7 @@ def footer(s):
         if 380 < x < 1000 and y < 230:
             return "emergency" if rnd.random() < .78 else "outline"
         return "fill" if rnd.random() < .7 else ("outline" if rnd.random() < .3 else None)
-    body = [honeycomb(W, H, r, [clock, gauge], rule, rnd), stripes(0, 0, 56, H)]
+    body = [honeycomb(W, H, r, [clock, gauge], rule, rnd, x_lo=62), stripes(0, 0, 56, H)]
     # clock
     cx0, cy0 = clock[0] + 18, clock[1] + 22
     body.append(f'<rect x="{clock[0]}" y="{clock[1]}" width="{clock[2] - clock[0]}" height="{clock[3] - clock[1]}" fill="{BG}" stroke="{RED}" stroke-width="2"/>')
@@ -206,7 +212,7 @@ def strip(s):
         if x < 64:
             return None
         return "fill" if rnd.random() < .6 else ("outline" if rnd.random() < .35 else None)
-    body = [honeycomb(W, H, r, [text_zone], rule, rnd), stripes(0, 0, 56, H)]
+    body = [honeycomb(W, H, r, [text_zone], rule, rnd, x_lo=62), stripes(0, 0, 56, H)]
     body.append(f'<text x="730" y="44" class="small" text-anchor="middle">ACTIVITY MONITOR</text>')
     body.append(readout(730, 70, [f"{s['total']} CONTRIBUTIONS / {s['prs']} PULL REQUESTS",
                                   f"STREAK {s['current']:02d} / BEST {s['longest']:02d}",
@@ -215,12 +221,21 @@ def strip(s):
     return svg(W, H, "\n".join(body))
 
 
+def tile(s):
+    """Small honeycomb that fills the space under About me, beside the EVA artwork."""
+    W, H, r = 700, 260, 40
+    rnd = random.Random(21)
+    def rule(x, y):
+        return "fill" if rnd.random() < .62 else ("outline" if rnd.random() < .5 else None)
+    return svg(W, H, honeycomb(W, H, r, [], rule, rnd))
+
+
 def main():
     import hashlib, re
     s = load_stats()
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
-    for name, data in (("hud-footer.svg", footer(s)), ("hud-strip.svg", strip(s))):
+    for name, data in (("hud-footer.svg", footer(s)), ("hud-strip.svg", strip(s)), ("hud-tile.svg", tile(s))):
         (ROOT / "assets" / name).write_text(data, encoding="utf-8")
         ver = hashlib.sha1(data.encode()).hexdigest()[:8]     # new query string so GitHub drops its cached copy
         text = re.sub(rf"{re.escape(name)}\?v=[0-9a-f]+", f"{name}?v={ver}", text)
