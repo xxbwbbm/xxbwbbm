@@ -250,14 +250,17 @@ def footer(s):
     # The clock idles at 10:31: seconds count 18 -> 27, then the display glitches for a moment
     # (seconds and the rest of the clock flicker) and it starts again from 18.
     COUNT = list(range(18, 28))
-    GLITCH = ["27", None, "88", None, "27", "21", None, "27", None, "84", "27", None, "27", None, "27"]
-    STEP, FLASH = 1.0, 0.1
-    total = len(COUNT) * STEP + len(GLITCH) * FLASH
+    # flicker speeds up: each flash is shorter than the last (0.24 s down to 0.03 s)
+    GLITCH = ["27", None, "27", None, "88", None, "27", None, "21", None, "27", None, "84", None,
+              "27", None, "27", None, "88", None, "27", None, "27", None]
+    STEP = 1.0
+    FLASH = [0.24 * (0.03 / 0.24) ** (i / (len(GLITCH) - 1)) for i in range(len(GLITCH))]
     frames, t = [], 0.0
     for n in COUNT:
         frames.append((t, STEP, f"{n:02d}")); t += STEP
-    for g in GLITCH:
-        frames.append((t, FLASH, g)); t += FLASH
+    for g, d in zip(GLITCH, FLASH):
+        frames.append((t, d, g)); t += d
+    total = t
 
     def window(start, dur):
         """Discrete opacity animation: visible from start to start + dur in every loop of `total` seconds."""
