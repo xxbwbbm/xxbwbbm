@@ -232,9 +232,15 @@ def strip(s):
 
 
 def main():
+    import hashlib, re
     s = load_stats()
-    (ROOT / "assets" / "hud-footer.svg").write_text(footer(s), encoding="utf-8")
-    (ROOT / "assets" / "hud-strip.svg").write_text(strip(s), encoding="utf-8")
+    readme = ROOT / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    for name, data in (("hud-footer.svg", footer(s)), ("hud-strip.svg", strip(s))):
+        (ROOT / "assets" / name).write_text(data, encoding="utf-8")
+        ver = hashlib.sha1(data.encode()).hexdigest()[:8]     # new query string so GitHub drops its cached copy
+        text = re.sub(rf"{re.escape(name)}\?v=[0-9a-f]+", f"{name}?v={ver}", text)
+    readme.write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":
