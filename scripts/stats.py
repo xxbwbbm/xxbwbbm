@@ -211,6 +211,8 @@ def main(argv):
         (ROOT / "assets" / name).write_text(svg, encoding="utf-8")
         ver[name] = hashlib.sha1(svg.encode()).hexdigest()[:10]
     total, _, cur, _, longest, _ = streaks(s["days"], s["today"])
+    (ROOT / "assets" / "stats.json").write_text(json.dumps(
+        {"commits": s["commits"], "prs": s["prs"], "total": total, "current": cur, "longest": longest}), encoding="utf-8")
     block = ("<p>"
              f'<img width="50%" src="./assets/stats-overview.svg?v={ver["stats-overview.svg"]}" '
              f'alt="{s["stars"]} stars, {s["commits"]} commits in the last 12 months, {s["prs"]} pull requests" />'
