@@ -32,7 +32,13 @@ GREEN = {
     "#2a0509": "#0a2614", "#8f6266": "#5f8f6c", "#d2bfc1": "#c3dcc9", "#f4e9e9": "#eafff0",
     "#ff6b70": "#7ee787", "#a6151f": "#238636", "#f4b4b7": "#aff5b4", "#620710": "#0e4429",
 }
-THEMES = {"red": {}, "blue": BLUE, "mono": MONO, "green": GREEN}
+MONO_LIGHT = {   # the mono theme inverted, for viewers on GitHub's light mode
+    "#e0262e": "#1f1f1f", "#ff4d55": "#555555", "#150204": "#f6f8fa", "#3f050a": "#d0d7de",
+    "#2a0509": "#e4e7eb", "#8f6266": "#6e7781", "#d2bfc1": "#3d444d", "#f4e9e9": "#111111",
+    "#ff6b70": "#555555", "#a6151f": "#888888", "#f4b4b7": "#aaaaaa", "#620710": "#cccccc",
+    "#0d1117": "#ffffff",   # HUD panels sit on the page background
+}
+THEMES = {"red": {}, "blue": BLUE, "mono": MONO, "green": GREEN, "mono-light": MONO_LIGHT}
 
 
 def active():

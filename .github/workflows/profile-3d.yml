@@ -36,6 +36,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Refresh hexagon HUD panels
         run: python3 scripts/hud.py
+      - name: Light-mode twins
+        run: python3 scripts/light.py
       - name: Commit & Push
         run: |
           git config user.name github-actions
