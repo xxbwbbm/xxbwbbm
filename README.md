@@ -19,10 +19,10 @@
 
 <!-- PROJECTS:START -->
 <p align="center">
-  <a href="https://github.com/xxbwbbm/tini_aichatbox_odoo"><img width="48%" src="./assets/project-tini-aichatbox-odoo.svg?v=292bd775cd" alt="Odoo AI Agent: Telegram bot that answers a bakery owner&#x27;s questions from live Odoo ERP data through LLM tool calling." /></a>
-  <a href="https://github.com/TanVi3001/DW-OLAP"><img width="48%" src="./assets/project-dw-olap.svg?v=91d082a579" alt="US Traffic Accidents DW: Data warehouse and OLAP cube over 500k US traffic accident records, with Power BI dashboards on top." /></a>
-  <a href="https://github.com/xxbwbbm/electro-manager"><img width="48%" src="./assets/project-electro-manager.svg?v=16b03c7fec" alt="Electronics Store Manager: Desktop app for an electronics store: stock, purchasing, invoices, staff and sales charts." /></a>
-  <a href="https://github.com/lancelotviendangkhoa710/KnowledgeHub_website"><img width="48%" src="./assets/project-knowledgehub-website.svg?v=ae2172fa40" alt="KnowledgeHub: Knowledge-sharing platform for students with an AI learning companion." /></a>
+  <a href="https://github.com/xxbwbbm/tini_aichatbox_odoo"><img width="48%" src="./assets/project-tini-aichatbox-odoo.svg?v=054587666d" alt="Odoo AI Agent: Telegram bot that answers a bakery owner&#x27;s questions from live Odoo ERP data through LLM tool calling." /></a>
+  <a href="https://github.com/TanVi3001/DW-OLAP"><img width="48%" src="./assets/project-dw-olap.svg?v=3b139d316b" alt="US Traffic Accidents DW: Data warehouse and OLAP cube over 500k US traffic accident records, with Power BI dashboards on top." /></a>
+  <a href="https://github.com/xxbwbbm/electro-manager"><img width="48%" src="./assets/project-electro-manager.svg?v=e0080f1289" alt="Electronics Store Manager: Desktop app for an electronics store: stock, purchasing, invoices, staff and sales charts." /></a>
+  <a href="https://github.com/lancelotviendangkhoa710/KnowledgeHub_website"><img width="48%" src="./assets/project-knowledgehub-website.svg?v=55b8fa5b99" alt="KnowledgeHub: Knowledge-sharing platform for students with an AI learning companion." /></a>
 </p>
 <!-- PROJECTS:END -->
 
