@@ -23,5 +23,6 @@
 
 ### GitHub stats
 
-<p><img width="50%" src="https://github-readme-stats.vercel.app/api?username=xxbwbbm&show_icons=false&hide_border=true&card_width=495&bg_color=150204&title_color=f4e9e9&text_color=d2bfc1&icon_color=e0262e" /><img width="50%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=xxbwbbm&layout=compact&hide_border=true&card_width=495&bg_color=150204&title_color=f4e9e9&text_color=d2bfc1" /></p>
-<p><img width="100%" src="https://streak-stats.demolab.com?user=xxbwbbm&hide_border=true&background=150204&ring=e0262e&fire=e0262e&currStreakLabel=f4e9e9&sideNums=f4e9e9&currStreakNum=f4e9e9&sideLabels=d2bfc1&dates=8f6266&stroke=3f050a" /></p>
+<!-- STATS:START -->
+<p><img width="50%" src="./assets/stats-overview.svg?v=db16db056a" alt="2 stars, 434 commits in the last 12 months, 87 pull requests" /><img width="50%" src="./assets/stats-langs.svg?v=97a132f7d1" alt="Most used languages" /><img width="100%" src="./assets/stats-streak.svg?v=72fb1a67f6" alt="25 contributions, current streak 3 days, longest streak 11 days" /></p>
+<!-- STATS:END -->
