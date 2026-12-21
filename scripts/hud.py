@@ -222,7 +222,7 @@ def svg(W, H, body, extra_css=""):
 def footer(s):
     W, H, r = 1300, 250, 46
     rnd = random.Random(12)
-    clock = (470, 50, 910, 200)            # x1, y1, x2, y2 areas kept clear of hexes
+    clock = (480, 50, 880, 200)            # x1, y1, x2, y2 area kept clear of hexes
     # gauges take the place of two honeycomb cells, so the cells pack right around them
     cells = []
     honeycomb(W, H, r, [clock], lambda x, y: cells.append((x, y)), random.Random(0), x_lo=62)
@@ -240,12 +240,12 @@ def footer(s):
         return "fill" if rnd.random() < .7 else ("outline" if rnd.random() < .3 else None)
     body = [honeycomb(W, H, r, [clock], rule, rnd, x_lo=62), stripes(0, 0, 56, H)]
     # clock
-    cx0, cy0 = clock[0] + 18, clock[1] + 22
+    cx0, cy0 = clock[0] + 14, clock[1] + 22
     body.append(f'<rect x="{clock[0]}" y="{clock[1]}" width="{clock[2] - clock[0]}" height="{clock[3] - clock[1]}" fill="{BG}" stroke="{RED}" stroke-width="2"/>')
-    body.append(digit_static(cx0, cy0, "1") + digit_static(cx0 + 58, cy0, "0"))
-    for n, step, dx in [(6, 600, 150), (10, 60, 208), (6, 10, 300), (10, 1, 358)]:
-        body.append(digit_running(cx0 + dx, cy0, n, step, T0 % (n * step)))
-    for dx in (126, 276):
+    body.append(digit_static(cx0, cy0, "1", w=42) + digit_static(cx0 + 54, cy0, "0", w=42))
+    for n, step, dx in [(6, 600, 138), (10, 60, 192), (6, 10, 276), (10, 1, 330)]:
+        body.append(digit_running(cx0 + dx, cy0, n, step, T0 % (n * step), w=42))
+    for dx in (113, 251):
         body.append(f'<g><rect x="{cx0 + dx}" y="{cy0 + 22}" width="9" height="9" fill="{RED}"/><rect x="{cx0 + dx}" y="{cy0 + 56}" width="9" height="9" fill="{RED}"/>'
                     f'<animate attributeName="opacity" values="1;0;1" keyTimes="0;.5;1" calcMode="discrete" dur="1s" repeatCount="indefinite"/></g>')
     body.append(f'<text x="{cx0}" y="{clock[3] - 14}" class="tiny">ACTIVE TIME REMAINING</text>')
