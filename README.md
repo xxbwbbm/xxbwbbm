@@ -12,17 +12,17 @@
 ### Tools
 
 <p align="center">
-  <img width="100%" src="./assets/tools.svg?v=20fe51bc" alt="Languages: Python, SQL, Java, JavaScript, TypeScript. Data and BI: SQL Server, SSIS, SSAS, Power BI, PostgreSQL, MySQL, Oracle. AI: LLM tool calling, Gemini API, Ollama. Web: HTML, CSS, React, Node.js. Tools: Git, GitHub, Docker, Odoo, VS Code, Figma." />
+  <img width="100%" src="./assets/tools.svg?v=d4c1e46e" alt="Languages: Python, SQL, Java, JavaScript, TypeScript. Data and BI: SQL Server, SSIS, SSAS, Power BI, PostgreSQL, MySQL, Oracle. AI: LLM tool calling, Gemini API, Ollama. Web: HTML, CSS, React, Node.js. Tools: Git, GitHub, Docker, Odoo, VS Code, Figma." />
 </p>
 
 ### Projects
 
 <!-- PROJECTS:START -->
 <p align="center">
-  <a href="https://github.com/xxbwbbm/tini_aichatbox_odoo"><img width="48%" src="./assets/project-tini-aichatbox-odoo.svg?v=c1850f402d" alt="Odoo AI Agent: Telegram bot that answers a bakery owner&#x27;s questions from live Odoo ERP data through LLM tool calling." /></a>
-  <a href="https://github.com/TanVi3001/DW-OLAP"><img width="48%" src="./assets/project-dw-olap.svg?v=00af215f77" alt="US Traffic Accidents DW: Data warehouse and OLAP cube over 500k US traffic accident records, with Power BI dashboards on top." /></a>
-  <a href="https://github.com/xxbwbbm/electro-manager"><img width="48%" src="./assets/project-electro-manager.svg?v=e309049ff9" alt="Electronics Store Manager: Desktop app for an electronics store: stock, purchasing, invoices, staff and sales charts." /></a>
-  <a href="https://github.com/lancelotviendangkhoa710/KnowledgeHub_website"><img width="48%" src="./assets/project-knowledgehub-website.svg?v=4ee472b16a" alt="KnowledgeHub: Knowledge-sharing platform for students with an AI learning companion." /></a>
+  <a href="https://github.com/xxbwbbm/tini_aichatbox_odoo"><img width="48%" src="./assets/project-tini-aichatbox-odoo.svg?v=292bd775cd" alt="Odoo AI Agent: Telegram bot that answers a bakery owner&#x27;s questions from live Odoo ERP data through LLM tool calling." /></a>
+  <a href="https://github.com/TanVi3001/DW-OLAP"><img width="48%" src="./assets/project-dw-olap.svg?v=91d082a579" alt="US Traffic Accidents DW: Data warehouse and OLAP cube over 500k US traffic accident records, with Power BI dashboards on top." /></a>
+  <a href="https://github.com/xxbwbbm/electro-manager"><img width="48%" src="./assets/project-electro-manager.svg?v=16b03c7fec" alt="Electronics Store Manager: Desktop app for an electronics store: stock, purchasing, invoices, staff and sales charts." /></a>
+  <a href="https://github.com/lancelotviendangkhoa710/KnowledgeHub_website"><img width="48%" src="./assets/project-knowledgehub-website.svg?v=ae2172fa40" alt="KnowledgeHub: Knowledge-sharing platform for students with an AI learning companion." /></a>
 </p>
 <!-- PROJECTS:END -->
 
