@@ -20,10 +20,13 @@ T0 = 10 * 3600 + 31 * 60 + 18          # the clock starts at 10:31:18 and runs f
 
 def load_stats():
     """Numbers shown in the readouts; the stats script leaves them in assets/stats.json."""
+    base = {"commits": 0, "total": 0, "current": 0, "longest": 0, "prs": 0, "stars": 0,
+            "updated": "", "top_lang": "", "top_pct": 0}
     try:
-        return json.loads((ROOT / "assets" / "stats.json").read_text())
+        base.update(json.loads((ROOT / "assets" / "stats.json").read_text()))
     except Exception:
-        return {"commits": 435, "total": 529, "current": 3, "longest": 11, "prs": 87}
+        pass
+    return base
 
 
 # ---------------------------------------------------------------- primitives
@@ -250,8 +253,9 @@ def footer(s):
     for dx in (113, 251):
         body.append(f'<g><rect x="{cx0 + dx}" y="{cy0 + 22}" width="9" height="9" fill="{RED}"/><rect x="{cx0 + dx}" y="{cy0 + 56}" width="9" height="9" fill="{RED}"/>'
                     f'<animate attributeName="opacity" values="1;0;1" keyTimes="0;.5;1" calcMode="discrete" dur="1s" repeatCount="indefinite"/></g>')
-    body.append(f'<text x="{cx0}" y="{clock[3] - 14}" class="tiny">ACTIVE TIME REMAINING</text>')
-    body.append(readout(clock[2] - 16, clock[3] - 14, ["SYNC RATIO 77%", "SYNC RATIO 79%", "SYNC RATIO 81%", "SYNC RATIO 78%"], 1.5, "tiny", "end"))
+    body.append(f'<text x="{cx0}" y="{clock[3] - 14}" class="tiny">STATS UPDATED {s['updated']}</text>')
+    body.append(readout(clock[2] - 16, clock[3] - 14, [f"COMMITS (12 MO) {s['commits']}", f"PULL REQUESTS {s['prs']}",
+                                                       f"TOP LANGUAGE {s['top_lang'].upper()} {s['top_pct']}%"], 2.5, "tiny", "end"))
     # gauges
     body.append(donut(round(g1[0], 1), round(g1[1], 1), 26, .62, f"{s['current']:02d}", "STREAK", 7))
     body.append(donut(round(g2[0], 1), round(g2[1], 1), 26, .38, f"{s['longest']:02d}", "BEST", 11))
@@ -271,7 +275,8 @@ def strip(s):
     body.append(readout(730, H / 2 + 6, [f"{s['total']} CONTRIBUTIONS / {s['prs']} PULL REQUESTS",
                                          f"STREAK {s['current']:02d} / BEST {s['longest']:02d}",
                                          f"{s['commits']} COMMITS IN 12 MONTHS"], 3, "small", "middle"))
-    body.append(readout(730, H / 2 + 30, ["SYSTEM NOMINAL", "SYNC 77%", "SYNC 81%", "SYSTEM NOMINAL"], 1.2, "tiny", "middle"))
+    body.append(readout(730, H / 2 + 30, [f"TOP LANGUAGE {s['top_lang'].upper()} {s['top_pct']}%", f"{s['stars']} STARS EARNED",
+                                          f"UPDATED {s['updated']}"], 3, "tiny", "middle"))
     return svg(W, H, "\n".join(body))
 
 

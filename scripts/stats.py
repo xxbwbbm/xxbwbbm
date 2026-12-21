@@ -226,7 +226,11 @@ def main(argv):
         ver[name] = hashlib.sha1(svg.encode()).hexdigest()[:10]
     total, _, cur, _, longest, _ = streaks(s["days"], s["today"])
     (ROOT / "assets" / "stats.json").write_text(json.dumps(
-        {"commits": s["commits"], "prs": s["prs"], "total": total, "current": cur, "longest": longest}), encoding="utf-8")
+        {"commits": s["commits"], "prs": s["prs"], "total": total, "current": cur, "longest": longest,
+         "stars": s["stars"], "updated": s["today"][:10],
+         "top_lang": max(s["langs"], key=s["langs"].get) if s["langs"] else "",
+         "top_pct": round(100 * max(s["langs"].values()) / sum(s["langs"].values()), 1) if s["langs"] else 0}),
+        encoding="utf-8")
     block = ("<p>"
              f'<img width="33.33%" src="./assets/stats-overview.svg?v={ver["stats-overview.svg"]}" '
              f'alt="{s["stars"]} stars, {s["commits"]} commits in the last 12 months, {s["prs"]} pull requests" />'
