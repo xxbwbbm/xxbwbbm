@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 366" width="1300" height="366">
 <style>
 text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
-.k { font-size: 19px; fill: #8f6266; }
-.v { font-size: 22px; font-weight: 600; fill: #f4e9e9; }
-.sep { font-size: 11px; fill: #e0262e; }
+.k { font-size: 19px; fill: #6a72a8; }
+.v { font-size: 22px; font-weight: 600; fill: #eaf1ff; }
+.sep { font-size: 11px; fill: #4a6cf7; }
 </style>
-<rect x=".5" y=".5" width="1299" height="365" rx="6" fill="#150204" stroke="#3f050a"/>
-<rect x="0" y="22" width="4" height="322" fill="#e0262e"/>
+<rect x=".5" y=".5" width="1299" height="365" rx="6" fill="#04082c" stroke="#111f69"/>
+<rect x="0" y="22" width="4" height="322" fill="#4a6cf7"/>
 <text class="k" x="40" y="60">Languages</text>
 <text class="v" x="250" y="60"><tspan>Python</tspan><tspan class="sep" dx="16" dy="-2">◆</tspan><tspan dx="16" dy="2">SQL</tspan><tspan class="sep" dx="16" dy="-2">◆</tspan><tspan dx="16" dy="2">Java</tspan><tspan class="sep" dx="16" dy="-2">◆</tspan><tspan dx="16" dy="2">JavaScript</tspan><tspan class="sep" dx="16" dy="-2">◆</tspan><tspan dx="16" dy="2">TypeScript</tspan></text>
-<line x1="40" y1="84" x2="1260" y2="84" stroke="#2a0509"/>
+<line x1="40" y1="84" x2="1260" y2="84" stroke="#0e113e"/>
 <text class="k" x="40" y="124">Data &amp; BI</text>
 <text class="v" x="250" y="124"><tspan>SQL Server</tspan><tspan class="sep" dx="16" dy="-2">◆</tspan><tspan dx="16" dy="2">SSIS</tspan><tspan class="sep" dx="16" dy="-2">◆</tspan><tspan dx="16" dy="2">SSAS</tspan><tspan class="sep" dx="16" dy="-2">◆</tspan><tspan dx="16" dy="2">Power BI</tspan><tspan class="sep" dx="16" dy="-2">◆</tspan><tspan dx="16" dy="2">PostgreSQL</tspan><tspan class="sep" dx="16" dy="-2">◆</tspan><tspan dx="16" dy="2">MySQL</tspan><tspan class="sep" dx="16" dy="-2">◆</tspan><tspan dx="16" dy="2">Oracle</tspan></text>
-<line x1="40" y1="148" x2="1260" y2="148" stroke="#2a0509"/>
+<line x1="40" y1="148" x2="1260" y2="148" stroke="#0e113e"/>
 <text class="k" x="40" y="188">AI</text>
 <text class="v" x="250" y="188"><tspan>LLM tool calling</tspan><tspan class="sep" dx="16" dy="-2">◆</tspan><tspan dx="16" dy="2">Gemini API</tspan><tspan class="sep" dx="16" dy="-2">◆</tspan><tspan dx="16" dy="2">Ollama</tspan></text>
-<line x1="40" y1="212" x2="1260" y2="212" stroke="#2a0509"/>
+<line x1="40" y1="212" x2="1260" y2="212" stroke="#0e113e"/>
 <text class="k" x="40" y="252">Web</text>
 <text class="v" x="250" y="252"><tspan>HTML</tspan><tspan class="sep" dx="16" dy="-2">◆</tspan><tspan dx="16" dy="2">CSS</tspan><tspan class="sep" dx="16" dy="-2">◆</tspan><tspan dx="16" dy="2">React</tspan><tspan class="sep" dx="16" dy="-2">◆</tspan><tspan dx="16" dy="2">Node.js</tspan></text>
-<line x1="40" y1="276" x2="1260" y2="276" stroke="#2a0509"/>
+<line x1="40" y1="276" x2="1260" y2="276" stroke="#0e113e"/>
 <text class="k" x="40" y="316">Tools</text>
 <text class="v" x="250" y="316"><tspan>Git</tspan><tspan class="sep" dx="16" dy="-2">◆</tspan><tspan dx="16" dy="2">GitHub</tspan><tspan class="sep" dx="16" dy="-2">◆</tspan><tspan dx="16" dy="2">Docker</tspan><tspan class="sep" dx="16" dy="-2">◆</tspan><tspan dx="16" dy="2">Odoo</tspan><tspan class="sep" dx="16" dy="-2">◆</tspan><tspan dx="16" dy="2">VS Code</tspan><tspan class="sep" dx="16" dy="-2">◆</tspan><tspan dx="16" dy="2">Figma</tspan></text>
 </svg>

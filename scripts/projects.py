@@ -17,6 +17,8 @@ import pathlib
 import re
 import sys
 import urllib.request
+import sys as _sys; _sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
+from theme import paint
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = ROOT / "assets" / "fonts"
@@ -173,7 +175,7 @@ def main(argv):
             except Exception as exc:   # keep building the card even if the API is unavailable
                 print(f"  ! {p['repo']}: {exc}")
         stats = stats or p.get("fallback")
-        svg = card(p, stats, i % 2)
+        svg = paint(card(p, stats, i % 2))
         name = f"project-{slug(p['repo'])}.svg"
         (ROOT / "assets" / name).write_text(svg, encoding="utf-8")
         ver = hashlib.sha1(svg.encode()).hexdigest()[:10]
@@ -184,7 +186,7 @@ def main(argv):
     if cells:
         rows = "<p>" + "".join(cells) + "</p>"   # no whitespace: cards must touch to align
     else:                                                   # nothing to show yet: reserve the space
-        svg = placeholder()
+        svg = paint(placeholder())
         (ROOT / "assets" / "projects-placeholder.svg").write_text(svg, encoding="utf-8")
         ver = hashlib.sha1(svg.encode()).hexdigest()[:10]
         rows = ('<p align="center">\n  <img width="97%" src="./assets/projects-placeholder.svg?v=' + ver +

@@ -5,6 +5,8 @@ the browser lays the words out with the real font and the red separators stay ev
 """
 import pathlib
 from xml.sax.saxutils import escape
+import sys as _sys; _sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
+from theme import paint
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ROWS = [
     ("Languages", ["Python", "SQL", "Java", "JavaScript", "TypeScript"]),
@@ -34,4 +36,4 @@ for i, (k, vals) in enumerate(ROWS):
     body = "<tspan>" + "</tspan>".join([escape(vals[0])] + [SEP + escape(v) for v in vals[1:]]) + "</tspan>"
     out.append(f'<text class="v" x="{VX}" y="{y}">{body}</text>')
 out.append("</svg>")
-(ROOT / "assets/tools.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
+(ROOT / "assets/tools.svg").write_text(paint("\n".join(out) + "\n"), encoding="utf-8")

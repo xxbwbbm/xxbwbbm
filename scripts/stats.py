@@ -16,6 +16,8 @@ import os
 import pathlib
 import sys
 import urllib.request
+import sys as _sys; _sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
+from theme import paint
 
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -219,6 +221,7 @@ def main(argv):
     files = {"stats-overview.svg": overview(s), "stats-langs.svg": languages(s), "stats-streak.svg": streak_card(s)}
     ver = {}
     for name, svg in files.items():
+        svg = paint(svg)
         (ROOT / "assets" / name).write_text(svg, encoding="utf-8")
         ver[name] = hashlib.sha1(svg.encode()).hexdigest()[:10]
     total, _, cur, _, longest, _ = streaks(s["days"], s["today"])

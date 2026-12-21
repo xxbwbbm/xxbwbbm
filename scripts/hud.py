@@ -9,6 +9,8 @@ import json
 import math
 import pathlib
 import random
+import sys as _sys; _sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
+from theme import paint
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RED, BG, EDGE, DARK = "#e0262e", "#0d1117", "#3f050a", "#0d1117"   # BG = GitHub dark page colour
@@ -291,6 +293,7 @@ def main():
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
     for name, data in (("hud-footer.svg", footer(s)), ("hud-strip.svg", strip(s)), ("hud-tile.svg", tile(s))):
+        data = paint(data)
         (ROOT / "assets" / name).write_text(data, encoding="utf-8")
         ver = hashlib.sha1(data.encode()).hexdigest()[:8]     # new query string so GitHub drops its cached copy
         text = re.sub(rf"{re.escape(name)}\?v=[0-9a-f]+", f"{name}?v={ver}", text)
