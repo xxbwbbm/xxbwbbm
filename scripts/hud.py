@@ -246,12 +246,13 @@ def footer(s):
 
 
 def strip(s):
-    W, H = 1300, 150
+    W, H = 1300, 200                     # same cell size as the About me band
     rnd = random.Random(9)
     def rule(x, y):
         return "fill" if rnd.random() < .7 else "outline"
-    left = hexband(W, H, lambda t: taper(t / 2, False), rule, rnd, x_lo=62, x_hi=540)       # 3 rows at the edge,
-    right = hexband(W, H, lambda t: taper(.5 + t / 2, False), rule, rnd, x_lo=920)          # 1 next to the text
+    # lower two rows run full length; only the top row stops short of the text
+    left = hexband(W, H, lambda t: {1, 2} | ({0} if t < .5 else set()), rule, rnd, x_lo=62, x_hi=560)
+    right = hexband(W, H, lambda t: {1, 2} | ({0} if t > .5 else set()), rule, rnd, x_lo=900)
     body = [left, right, stripes(0, 0, 56, H)]
     body.append(f'<text x="730" y="{H / 2 - 22}" class="small" text-anchor="middle">ACTIVITY MONITOR</text>')
     body.append(readout(730, H / 2 + 6, [f"{s['total']} CONTRIBUTIONS / {s['prs']} PULL REQUESTS",
@@ -264,11 +265,13 @@ def strip(s):
 def tile(s):
     """Band under About me: 3 rows at both ends tapering to 1 in the middle, bottom row kept whole
     so the band's lower edge reads as one line level with the bottom of the EVA artwork."""
-    W, H = 700, 200
+    W, H = 650, 200                      # shown at 50% of the 1300 grid, so cells match the full-width bands
     rnd = random.Random(21)
     def rule(x, y):
         return "fill" if rnd.random() < .7 else "outline"
-    return svg(W, H, hexband(W, H, lambda t: taper(t, True), rule, rnd))
+    # a staircase: 3 rows on the left third, 2 in the middle, 1 on the right; bottom row runs the full width
+    steps = lambda t: {2} | ({1} if t < 2 / 3 else set()) | ({0} if t < 1 / 3 else set())
+    return svg(W, H, hexband(W, H, steps, rule, rnd))
 
 
 def main():
