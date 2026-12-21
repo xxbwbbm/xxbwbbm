@@ -24,5 +24,5 @@
 ### GitHub stats
 
 <!-- STATS:START -->
-<p><img width="50%" src="./assets/stats-overview.svg?v=bd0e32f6b0" alt="2 stars, 434 commits in the last 12 months, 87 pull requests" /><img width="50%" src="./assets/stats-langs.svg?v=c7d1a4a91b" alt="Most used languages" /><img width="100%" src="./assets/stats-streak.svg?v=7bf3c7a0d2" alt="25 contributions, current streak 3 days, longest streak 11 days" /></p>
+<p><img width="50%" src="./assets/stats-overview.svg?v=d013b5769e" alt="2 stars, 436 commits in the last 12 months, 87 pull requests" /><img width="50%" src="./assets/stats-langs.svg?v=ec42e127f9" alt="Most used languages" /><img width="100%" src="./assets/stats-streak.svg?v=02aaaca9b8" alt="529 contributions, current streak 3 days, longest streak 11 days" /></p>
 <!-- STATS:END -->
