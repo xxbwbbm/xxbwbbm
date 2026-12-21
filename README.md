@@ -2,12 +2,16 @@
   <img width="100%" src="./assets/header-akira.gif?v=2" alt="Header" />
 </p>
 
+<img align="right" width="44%" src="./assets/eva-racing.png?v=24630f18" alt="EVA racing artwork" />
+
 ### About me
 
 - Information Systems student at **University of Information Technology (UIT) – VNU-HCM**
 - Heading toward **Data Analyst / Data Engineer / AI Engineer** roles
 - Keen to get involved in scientific research
 - Reach me: **thuatsichanh@gmail.com**
+
+<br clear="all" />
 
 ### Tools
 
@@ -21,8 +25,12 @@
 <p><a href="https://github.com/xxbwbbm/tini_aichatbox_odoo"><img width="50%" src="./assets/project-tini-aichatbox-odoo.svg?v=468a17dc09" alt="Odoo AI Agent: Telegram bot that answers a bakery owner&#x27;s questions from live Odoo ERP data through LLM tool calling." /></a><a href="https://github.com/TanVi3001/DW-OLAP"><img width="50%" src="./assets/project-dw-olap.svg?v=2b78183305" alt="US Traffic Accidents DW: Data warehouse and OLAP cube over 500k US traffic accident records, with Power BI dashboards on top." /></a><a href="https://github.com/xxbwbbm/electro-manager"><img width="50%" src="./assets/project-electro-manager.svg?v=16f52d6138" alt="Electronics Store Manager: Desktop app for an electronics store: stock, purchasing, invoices, staff and sales charts." /></a><a href="https://github.com/lancelotviendangkhoa710/KnowledgeHub_website"><img width="50%" src="./assets/project-knowledgehub-website.svg?v=e956e614d8" alt="KnowledgeHub: Knowledge-sharing platform for students with an AI learning companion." /></a></p>
 <!-- PROJECTS:END -->
 
+<p><img width="100%" src="./assets/nerv-strip.png?v=8dff5e00" alt="" /></p>
+
 ### GitHub stats
 
 <!-- STATS:START -->
 <p><img width="50%" src="./assets/stats-overview.svg?v=d013b5769e" alt="2 stars, 436 commits in the last 12 months, 87 pull requests" /><img width="50%" src="./assets/stats-langs.svg?v=ec42e127f9" alt="Most used languages" /><img width="100%" src="./assets/stats-streak.svg?v=02aaaca9b8" alt="529 contributions, current streak 3 days, longest streak 11 days" /></p>
 <!-- STATS:END -->
+
+<p><img width="100%" src="./assets/nerv-footer.png?v=8fa81306" alt="" /></p>
